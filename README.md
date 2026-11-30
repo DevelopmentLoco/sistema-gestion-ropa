@@ -234,10 +234,6 @@ Las pruebas de integración requieren que MySQL esté activo, el esquema inicial
 - Desactivación lógica de usuarios y productos para preservar el historial.
 - Transacciones para registrar ventas, entradas de stock y devoluciones.
 
-## 11. Relación con las evidencias SENA
-
-- **GA7-220501096-AA2-EV01:** módulos, conexión MySQL desde Node.js mediante `mysql2`, CRUD, arquitectura por capas y versionamiento Git.
-- **GA7-220501096-AA2-EV02:** formularios HTML conectados al servidor Express mediante solicitudes GET, POST, PUT y DELETE, y respuestas dinámicas.
 
 La guía de Java describe JDBC, Servlets y JSP. Por decisión tecnológica del aprendiz, Renova se implementa con JavaScript y Node.js: `mysql2` es el controlador de conexión SQL, Express procesa solicitudes HTTP y las páginas HTML se comunican con la API mediante `fetch`. No se afirma que Express sea un Servlet ni que HTML sea JSP.
 
