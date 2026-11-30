@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 112" role="img" aria-labelledby="title">
+  <title id="title">Renova tienda de ropa</title>
+  <g fill="none" stroke="#17232d" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M43 19c0-8 7-13 14-13 5 0 9 4 9 9" stroke-width="4"/>
+    <path d="M66 15 91 27 55 44" stroke-width="4"/>
+    <path d="M35 43h59" stroke-width="4"/>
+  </g>
+  <path d="M51 43h35c15 0 23 8 23 20 0 10-6 17-17 19l21 22H89L66 80v24H51V43Z" fill="#17232d"/>
+  <path d="M66 56v14h17c7 0 11-2 11-7s-4-7-11-7H66Z" fill="#f1e6d8"/>
+  <path d="M44 81 58 70l9 10-14 11Z" fill="#b99c7c"/>
+  <path d="M121 57h165" stroke="#b99c7c" stroke-width="1"/>
+  <text x="122" y="48" fill="#17232d" font-family="Arial, sans-serif" font-size="31" letter-spacing="5">RENOVA</text>
+  <text x="145" y="78" fill="#17232d" font-family="Arial, sans-serif" font-size="10" letter-spacing="3.2">TIENDA DE ROPA</text>
+  <path d="M121 86h165" stroke="#b99c7c" stroke-width="1"/>
+</svg>

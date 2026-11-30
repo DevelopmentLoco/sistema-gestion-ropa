@@ -1,48 +1,158 @@
 const currentUser = Auth.exigir('administrador');
 initNav('../');
+
 let editingId = null;
+
+async function renderSummary() {
+  try {
+    const summary = await API.get('/ventas/reportes/resumen');
+
+    $('#summary').innerHTML = `
+      <article class="stat-card">
+        <span>Ventas registradas</span>
+        <strong>${summary.totalVentas}</strong>
+      </article>
+      <article class="stat-card">
+        <span>Ingresos registrados</span>
+        <strong>${money(summary.ingresos)}</strong>
+      </article>
+      <article class="stat-card">
+        <span>Referencias activas</span>
+        <strong>${summary.referencias}</strong>
+      </article>
+      <article class="stat-card ${Number(summary.stockBajo) > 0 ? 'warning' : ''}">
+        <span>Referencias con stock bajo</span>
+        <strong>${summary.stockBajo || 0}</strong>
+        <small>${summary.unidades} unidades en inventario</small>
+      </article>
+    `;
+  } catch (error) {
+    toast(error.message);
+  }
+}
 
 async function renderUsers() {
   try {
     const users = await API.get('/usuarios');
-    $('#tabla').innerHTML = TablaGestion([
-      { title: 'ID', render: user => user.id },
-      { title: 'Nombre', render: user => esc(user.nombre) },
-      { title: 'Apellido', render: user => esc(user.apellido) },
-      { title: 'Correo', render: user => esc(user.correo) },
-      { title: 'Rol', render: user => `<span class="badge">${esc(user.rol)}</span>` },
-      { title: 'Estado', render: user => esc(user.estado) }
-    ], users, user => `<button class="btn sm ok" data-edit="${user.id}">Editar</button>
-      <button class="btn sm bad" data-delete="${user.id}">Eliminar</button>`);
-  } catch (error) { toast(error.message); }
+
+    $('#tabla').innerHTML = TablaGestion(
+      [
+        { title: 'ID', render: user => user.id },
+        { title: 'Nombre', render: user => esc(user.nombre) },
+        { title: 'Apellido', render: user => esc(user.apellido) },
+        { title: 'Correo', render: user => esc(user.correo) },
+        { title: 'Rol', render: user => `<span class="badge">${esc(user.rol)}</span>` },
+        { title: 'Estado', render: user => `<span class="badge">${esc(user.estado)}</span>` }
+      ],
+      users,
+      user => `
+        <button class="btn sm light" type="button" data-edit="${user.id}">Editar</button>
+        <button class="btn sm bad" type="button" data-delete="${user.id}" ${user.estado === 'Inactivo' ? 'disabled' : ''}>Desactivar</button>
+      `
+    );
+  } catch (error) {
+    toast(error.message);
+  }
 }
 
-$('#eRol').innerHTML = Auth.ROLES.map(role => `<option value="${role}">${role}</option>`).join('');
+async function renderSales() {
+  try {
+    const sales = await API.get('/ventas');
+
+    $('#salesTable').innerHTML = TablaGestion(
+      [
+        { title: 'Factura', render: sale => `#${sale.id}` },
+        { title: 'Cliente', render: sale => `${esc(sale.cliente)} ${esc(sale.apellidoCliente)}` },
+        { title: 'Fecha', render: sale => new Date(sale.fecha).toLocaleString('es-CO') },
+        { title: 'Total', render: sale => money(sale.total) },
+        { title: 'Pago', render: sale => esc(sale.metodoPago) },
+        { title: 'Estado', render: sale => esc(sale.estado) }
+      ],
+      sales
+    );
+  } catch (error) {
+    toast(error.message);
+  }
+}
+
+async function renderReturns() {
+  try {
+    const requests = await API.get('/ventas/devoluciones');
+
+    $('#returnsTable').innerHTML = TablaGestion(
+      [
+        { title: 'Solicitud', render: item => `#${item.id}` },
+        { title: 'Factura', render: item => `#${item.facturaId}` },
+        { title: 'Cliente', render: item => `${esc(item.nombre)} ${esc(item.apellido)}` },
+        { title: 'Motivo', render: item => esc(item.motivo) },
+        { title: 'Estado', render: item => esc(item.estado) },
+        { title: 'Fecha', render: item => new Date(item.fecha).toLocaleString('es-CO') }
+      ],
+      requests,
+      item => item.estado === 'Pendiente'
+        ? `
+          <button class="btn sm ok" type="button" data-approve="${item.id}">Aprobar</button>
+          <button class="btn sm bad" type="button" data-reject="${item.id}">Rechazar</button>
+        `
+        : '<span class="muted">Gestionada</span>'
+    );
+  } catch (error) {
+    toast(error.message);
+  }
+}
+
+$('#eRol').innerHTML = Auth.ROLES
+  .map(role => `<option value="${role}">${role}</option>`)
+  .join('');
+
 $('#tabla').addEventListener('click', async event => {
-  const id = Number(event.target.dataset.edit || event.target.dataset.delete);
-  if (!id) return;
-  if (event.target.dataset.edit) {
+  const editButton = event.target.closest('[data-edit]');
+  const deleteButton = event.target.closest('[data-delete]');
+
+  if (editButton) {
+    const id = Number(editButton.dataset.edit);
+
     try {
       const users = await API.get('/usuarios');
       const user = users.find(item => item.id === id);
+
+      if (!user) return toast('Usuario no encontrado.');
+
       editingId = id;
       $('#eNom').value = user.nombre;
       $('#eApe').value = user.apellido;
       $('#eRol').value = user.rol;
       $('#eEst').value = user.estado;
       $('#dlg').showModal();
-    } catch (error) { toast(error.message); }
-  } else if (event.target.dataset.delete) {
-    if (id === currentUser.id) return toast('No puedes eliminar tu propia cuenta.');
-    if (!confirm('¿Eliminar este usuario?')) return;
-    try { await API.delete(`/usuarios/${id}`); toast('Usuario eliminado.'); renderUsers(); }
-    catch (error) { toast(error.message); }
+    } catch (error) {
+      toast(error.message);
+    }
+  }
+
+  if (deleteButton) {
+    const id = Number(deleteButton.dataset.delete);
+
+    if (id === currentUser.id) {
+      return toast('No puedes desactivar tu propia cuenta.');
+    }
+
+    if (!window.confirm('¿Deseas desactivar este usuario?')) return;
+
+    try {
+      await API.delete(`/usuarios/${id}`);
+      toast('Usuario desactivado. Se conserva su historial.');
+      await renderUsers();
+    } catch (error) {
+      toast(error.message);
+    }
   }
 });
 
 $('#fEdit').addEventListener('submit', async event => {
   if (event.submitter?.value !== 'ok') return;
+
   event.preventDefault();
+
   try {
     await API.put(`/usuarios/${editingId}`, {
       nombre: $('#eNom').value.trim(),
@@ -50,14 +160,18 @@ $('#fEdit').addEventListener('submit', async event => {
       rol: $('#eRol').value,
       estado: $('#eEst').value
     });
+
     $('#dlg').close();
     toast('Usuario actualizado.');
-    renderUsers();
-  } catch (error) { toast(error.message); }
+    await renderUsers();
+  } catch (error) {
+    toast(error.message);
+  }
 });
 
 $('#fNuevoUsuario').addEventListener('submit', async event => {
   event.preventDefault();
+
   try {
     await API.post('/usuarios', {
       nombre: $('#nNom').value.trim(),
@@ -66,10 +180,39 @@ $('#fNuevoUsuario').addEventListener('submit', async event => {
       password: $('#nClave').value,
       rol: $('#nRol').value
     });
+
     event.target.reset();
-    toast('Usuario creado.');
-    renderUsers();
-  } catch (error) { toast(error.message); }
+    toast('Usuario creado correctamente.');
+    await renderUsers();
+  } catch (error) {
+    toast(error.message);
+  }
 });
 
-renderUsers();
+$('#returnsTable').addEventListener('click', async event => {
+  const approveButton = event.target.closest('[data-approve]');
+  const rejectButton = event.target.closest('[data-reject]');
+  const button = approveButton || rejectButton;
+
+  if (!button) return;
+
+  const status = approveButton ? 'Aprobada' : 'Rechazada';
+
+  if (!window.confirm(`¿${status.toLowerCase()} esta solicitud?`)) return;
+
+  try {
+    await API.put(`/ventas/devoluciones/${button.dataset[approveButton ? 'approve' : 'reject']}`, {
+      estado: status
+    });
+
+    toast(status === 'Aprobada'
+      ? 'Devolución aprobada y stock restablecido.'
+      : 'Solicitud rechazada.');
+
+    await Promise.all([renderReturns(), renderSummary(), renderSales()]);
+  } catch (error) {
+    toast(error.message);
+  }
+});
+
+Promise.all([renderSummary(), renderUsers(), renderSales(), renderReturns()]);

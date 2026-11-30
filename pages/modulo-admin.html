@@ -1,22 +1,98 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Renova - Gestión Usuarios</title>
-<link rel="stylesheet" href="../css/main.css"><link rel="stylesheet" href="../css/componentes.css"><link rel="stylesheet" href="../css/modulos.css"></head>
-<body><header id="navbar"></header>
-<main class="container panel"><h1>Gestión Usuarios</h1><p class="sub">Usuarios Registrados (empleados, proveedores y administradores)</p>
-<section class="box" style="margin:18px 0">
-<h2>Crear usuario</h2>
-<form id="fNuevoUsuario" class="form-grid">
-<div><label for="nNom">Nombre</label><input id="nNom" required></div>
-<div><label for="nApe">Apellido</label><input id="nApe" required></div>
-<div><label for="nCorreo">Correo</label><input id="nCorreo" type="email" required></div>
-<div><label for="nClave">Contraseña inicial</label><input id="nClave" type="password" minlength="8" required></div>
-<div><label for="nRol">Rol</label><select id="nRol"><option value="cliente">Cliente</option><option value="empleado">Empleado</option><option value="proveedor">Proveedor</option><option value="administrador">Administrador</option></select></div>
-<div class="w"><button class="btn ok">Crear usuario</button></div>
-</form></section>
-<div class="tabla-wrap"><div id="tabla"></div></div>
-<dialog id="dlg"><form method="dialog" id="fEdit"><h3>Editar usuario</h3><label>Nombre</label><input id="eNom"><label>Apellido</label><input id="eApe"><label>Rol</label><select id="eRol"></select><label>Estado</label><select id="eEst"><option>Activo</option><option>Inactivo</option></select>
-<div style="display:flex;gap:8px;margin-top:16px"><button class="btn ok" value="ok">Guardar</button><button class="btn light" value="cancel" formnovalidate>Cancelar</button></div></form></dialog>
-</main>
-<script src="../js/componentes.js"></script><script src="../js/api.js"></script><script src="../js/auth.js"></script><script src="../js/app.js"></script><script src="../js/modulos/admin.js"></script>
-</body></html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Renova | Administración</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/componentes.css">
+  <link rel="stylesheet" href="../css/modulos.css">
+</head>
+
+<body>
+  <header id="navbar"></header>
+
+  <main class="container panel">
+    <div class="page-intro">
+      <span class="eyebrow">CENTRO DE CONTROL</span>
+      <h1>Administración</h1>
+      <p class="sub">Gestiona usuarios, consulta ventas y revisa el estado del inventario.</p>
+    </div>
+
+    <section class="stats-grid" id="summary" aria-label="Indicadores del sistema">
+      <article class="stat-card"><span>Ventas registradas</span><strong>—</strong></article>
+      <article class="stat-card"><span>Ingresos registrados</span><strong>—</strong></article>
+      <article class="stat-card"><span>Referencias activas</span><strong>—</strong></article>
+      <article class="stat-card"><span>Referencias con stock bajo</span><strong>—</strong></article>
+    </section>
+
+    <section class="box section-card">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">USUARIOS Y ROLES</span>
+          <h2>Gestión de usuarios</h2>
+        </div>
+      </div>
+
+      <form id="fNuevoUsuario" class="form-grid" method="post" action="/api/usuarios">
+        <div><label for="nNom">Nombre</label><input id="nNom" maxlength="80" required></div>
+        <div><label for="nApe">Apellido</label><input id="nApe" maxlength="80" required></div>
+        <div><label for="nCorreo">Correo</label><input id="nCorreo" type="email" required></div>
+        <div><label for="nClave">Contraseña inicial</label><input id="nClave" type="password" minlength="8" required></div>
+        <div>
+          <label for="nRol">Rol</label>
+          <select id="nRol">
+            <option value="cliente">Cliente</option>
+            <option value="empleado">Empleado</option>
+            <option value="proveedor">Proveedor</option>
+            <option value="administrador">Administrador</option>
+          </select>
+        </div>
+        <div class="w"><button class="btn brand" type="submit">Crear usuario</button></div>
+      </form>
+
+      <div class="tabla-wrap" id="tabla"></div>
+    </section>
+
+    <section class="box section-card">
+      <div class="section-heading">
+        <div><span class="eyebrow">MOVIMIENTO COMERCIAL</span><h2>Ventas recientes</h2></div>
+      </div>
+      <div class="tabla-wrap" id="salesTable"></div>
+    </section>
+
+    <section class="box section-card">
+      <div class="section-heading">
+        <div><span class="eyebrow">ATENCIÓN AL CLIENTE</span><h2>Solicitudes de devolución</h2></div>
+      </div>
+      <div class="tabla-wrap" id="returnsTable"></div>
+    </section>
+
+    <dialog id="dlg">
+      <form method="dialog" id="fEdit">
+        <h3>Editar usuario</h3>
+        <label for="eNom">Nombre</label><input id="eNom" required>
+        <label for="eApe">Apellido</label><input id="eApe" required>
+        <label for="eRol">Rol</label><select id="eRol"></select>
+        <label for="eEst">Estado</label>
+        <select id="eEst"><option>Activo</option><option>Inactivo</option></select>
+        <div class="dialog-actions">
+          <button class="btn brand" value="ok">Guardar cambios</button>
+          <button class="btn light" value="cancel" formnovalidate>Cancelar</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+
+  <footer class="footer">
+    <a class="footer-logo" href="../index.html"><img src="../assets/images/logo-renova-prototipo.png" alt="Renova"></a>
+    <small>© 2026 Renova · Panel administrativo</small>
+  </footer>
+
+  <script src="../js/componentes.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/modulos/admin.js"></script>
+</body>
+</html>

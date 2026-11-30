@@ -1,15 +1,133 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Renova - Panel de Proveedor</title>
-<link rel="stylesheet" href="../css/main.css"><link rel="stylesheet" href="../css/componentes.css"><link rel="stylesheet" href="../css/modulos.css"></head>
-<body><header id="navbar"></header>
-<main class="container panel"><h1>Panel de Proveedor</h1><p class="sub">Registra prendas y actualiza tu inventario</p>
-<div class="split"><section class="box"><h3>Nueva prenda</h3><form id="fPrenda" class="form-grid">
-<div class="w"><label>Nombre</label><input id="pNom" required></div><div><label>Categoría</label><select id="pCat"><option>Hombre</option><option>Mujer</option><option>Unisex</option></select></div><div><label>Material</label><input id="pMat" required></div>
-<div><label>Color</label><input id="pCol" required></div><div><label>Tallas (S,M,L,XL)</label><input id="pTal" value="S,M,L,XL" required></div>
-<div><label>Precio</label><input id="pPre" type="number" min="1" step="0.01" required></div><div><label>Stock</label><input id="pSto" type="number" min="0" required></div>
-<div class="w"><label>Imagen (opcional)</label><input id="pImg" type="file" accept="image/*"></div><div class="w"><button class="btn ok full" style="margin-top:14px">Registrar prenda</button></div></form></section>
-<section class="box"><h3>Mi inventario</h3><div class="tabla-wrap" id="inv"></div></section></div>
-</main>
-<script src="../js/componentes.js"></script><script src="../js/api.js"></script><script src="../js/auth.js"></script><script src="../js/app.js"></script><script src="../js/modulos/proveedor.js"></script>
-</body></html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Renova | Panel de proveedor</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/componentes.css">
+  <link rel="stylesheet" href="../css/modulos.css">
+</head>
+
+<body>
+  <header id="navbar"></header>
+
+  <main class="container panel">
+    <div class="page-intro">
+      <span class="eyebrow">GESTIÓN DE INVENTARIO</span>
+      <h1>Panel de proveedor</h1>
+      <p class="sub">Registra prendas, actualiza tus productos y reporta entradas de mercancía.</p>
+    </div>
+
+    <div class="split">
+      <section class="box">
+        <h2>Nueva prenda</h2>
+
+        <form id="fPrenda" class="form-grid" method="post" action="/api/productos">
+          <div class="w">
+            <label for="pNom">Nombre de la prenda</label>
+            <input id="pNom" maxlength="120" required>
+          </div>
+
+          <div>
+            <label for="pCat">Categoría</label>
+            <select id="pCat" required>
+              <option value="Hombre">Hombre</option>
+              <option value="Mujer">Mujer</option>
+              <option value="Unisex">Unisex</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="pMat">Material</label>
+            <input id="pMat" maxlength="80" required>
+          </div>
+
+          <div>
+            <label for="pCol">Color</label>
+            <input id="pCol" maxlength="50" required>
+          </div>
+
+          <div>
+            <label for="pTal">Tallas (separadas por coma)</label>
+            <input id="pTal" value="S,M,L,XL" required>
+          </div>
+
+          <div>
+            <label for="pPre">Precio (COP)</label>
+            <input id="pPre" type="number" min="1" step="1" required>
+          </div>
+
+          <div>
+            <label for="pSto">Stock inicial</label>
+            <input id="pSto" type="number" min="0" step="1" required>
+          </div>
+
+          <div class="w">
+            <label for="pImg">Imagen (opcional, máximo 300 KB)</label>
+            <input id="pImg" type="file" accept="image/*">
+          </div>
+
+          <div class="w">
+            <button class="btn brand" type="submit">Registrar prenda</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="box">
+        <h2>Mi inventario</h2>
+        <p class="form-note">
+          Actualiza los datos de tus prendas, registra entradas y retira referencias del catálogo.
+        </p>
+        <div class="tabla-wrap" id="inv"></div>
+      </section>
+    </div>
+
+    <dialog id="editProductDialog">
+      <form id="editProductForm" method="post" action="/api/productos">
+        <h2>Actualizar prenda</h2>
+
+        <label for="editName">Nombre</label>
+        <input id="editName" maxlength="120" required>
+
+        <label for="editCategory">Categoría</label>
+        <select id="editCategory">
+          <option value="Hombre">Hombre</option>
+          <option value="Mujer">Mujer</option>
+          <option value="Unisex">Unisex</option>
+        </select>
+
+        <label for="editMaterial">Material</label>
+        <input id="editMaterial" maxlength="80">
+
+        <label for="editColor">Color</label>
+        <input id="editColor" maxlength="50" required>
+
+        <label for="editSizes">Tallas separadas por coma</label>
+        <input id="editSizes" required>
+
+        <label for="editPrice">Precio (COP)</label>
+        <input id="editPrice" type="number" min="1" step="1" required>
+
+        <div class="dialog-actions">
+          <button class="btn brand" type="submit">Guardar cambios</button>
+          <button class="btn light" id="cancelEdit" type="button">Cancelar</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+
+  <footer class="footer">
+    <a class="footer-logo" href="../index.html">
+      <img src="../assets/images/logo-renova-prototipo.png" alt="Renova">
+    </a>
+    <small>© 2026 Renova · Panel de proveedor</small>
+  </footer>
+
+  <script src="../js/componentes.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/modulos/proveedor.js"></script>
+</body>
+</html>
