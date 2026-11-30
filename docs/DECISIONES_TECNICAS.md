@@ -1,47 +1,47 @@
 # Decisiones técnicas y trazabilidad
 
-## Fuentes del proyecto revisadas
+## Fuentes del proyecto
 
-- Documento con especificación de requerimientos final: RF-GU-001/002, RF-INV-001/002/003, RF-VE-001/002/003, RF-CL-001; RNF de usabilidad, seguridad, rendimiento, concurrencia y respaldo.
-- Modelo Conceptual y Lógico: entidades Usuario, Proveedores, Productos, Factura_Venta y Detalle_Venta; el documento explica la normalización de los productos de una factura mediante Detalle_Venta.
-- Modelo de dominio: roles de usuario, producto, venta y factura; casos de uso para autenticación, registro de productos, consulta de inventario, actualización de stock, ventas y pagos.
-- Arquitectura de software: separación Presentación, Lógica de Negocio y Acceso a Datos.
-- Diagrama de despliegue: cliente web → API Node.js/Express → MySQL.
-- Frontend original: Renova, catálogo, carrito, login y paneles de administrador, proveedor y caja.
+Se revisaron los requerimientos, modelo conceptual y lógico, modelo de dominio, arquitectura, diagrama de componentes, diagrama de despliegue, mapa de navegación, casos de uso y wireframes de escritorio/móvil.
 
-## Mapeo de requerimientos a módulos
+## Trazabilidad de requerimientos
 
 | Requerimiento | Implementación |
 |---|---|
-| RF-GU-001 | `src/routes/users.routes.js`: POST, GET, PUT y DELETE |
-| RF-GU-002 | `src/routes/auth.routes.js`: POST login y GET sesión actual |
-| RF-INV-001 | `src/routes/products.routes.js`: POST producto |
-| RF-INV-002 | GET catálogo con filtros por búsqueda/categoría |
-| RF-INV-003 | `src/models/sale.model.js`: descuento transaccional de stock al vender |
-| RF-VE-001 | POST `/api/ventas` |
-| RF-VE-002 | Registro de factura y detalle de venta |
-| RF-VE-003 | Validación y persistencia de método de pago |
-| RF-CL-001 | POST `/api/auth/register` para clientes |
+| RF-GU-001 | `src/routes/users.routes.js`: crear, consultar, actualizar y desactivar usuarios |
+| RF-GU-002 | `src/routes/auth.routes.js`: login, validación de contraseña y JWT |
+| RF-INV-001 | `src/routes/products.routes.js`: crear productos |
+| RF-INV-002 | `GET /api/productos`: búsqueda, categoría y disponibilidad |
+| RF-INV-003 | `src/models/sale.model.js`: descuento de stock al vender; devolución aprobada repone stock |
+| RF-VE-001 | `POST /api/ventas`: registro transaccional |
+| RF-VE-002 | `facturas_venta` y `detalle_venta`: comprobante interno y detalle |
+| RF-VE-003 | Método de pago guardado en la factura |
+| RF-CL-001 | `POST /api/auth/register`: registro de clientes |
+| HU-001 | Roles, indicadores administrativos y alertas de stock bajo |
+| HU-002 | Catálogo, detalle de factura e historial del cliente |
+| HU-003 | Módulo de caja con selección de cliente, venta y factura |
+| HU-004 | Módulo proveedor con productos y entradas de inventario |
 
-## Ajustes de modelado
+## Modelo de datos
 
-- Se conserva `Detalle_Venta` como tabla intermedia para representar la relación N:M entre facturas y productos.
-- `usuarios` concentra los datos comunes y el rol. `proveedores` amplía el perfil del proveedor mediante una relación 1:1.
-- `productos.talla` conserva varias tallas como lista separada por comas, para respetar el modelo original entregado. Para un sistema comercial de producción se recomienda normalizar tallas en una tabla de variantes y stock por variante.
-- Las ventas se ejecutan dentro de una transacción SQL; las filas de producto se bloquean con `FOR UPDATE` para evitar vender unidades inexistentes en operaciones simultáneas.
-- La baja de producto es lógica (`activo = 0`) para preservar el historial de facturas.
+Se conserva la relación entre `facturas_venta` y `productos` mediante `detalle_venta`, como explica el documento de normalización. Los usuarios tienen un rol y el perfil de proveedor se complementa en la tabla `proveedores`.
 
-## Equivalencia tecnológica solicitada
+Las tallas se conservan como lista de texto, siguiendo el modelo entregado. El stock se administra por producto y no por variante de talla.
 
-La evidencia de Java menciona JDBC, Servlets, JSP y métodos GET/POST. La solución usa:
-- `mysql2` como controlador Node.js para conectividad MySQL (no se denomina JDBC).
-- Rutas Express como controladores HTTP (no son Servlets).
-- Formularios HTML y JavaScript para enviar solicitudes GET/POST (no se utiliza JSP).
-- Separación de rutas/modelos/vistas siguiendo la responsabilidad de MVC y la arquitectura en capas.
+## Arquitectura
 
-## Limitaciones conocidas de esta versión académica
+Se conserva la arquitectura de tres capas:
+1. Presentación: HTML, CSS y JavaScript.
+2. Lógica de negocio: Node.js y Express.
+3. Acceso a datos: modelos con `mysql2` y MySQL.
 
-- La compra registra el método de pago seleccionado, pero no se integra con una pasarela bancaria real ni valida cobros externos.
-- Se registra una factura interna; no equivale a factura electrónica DIAN.
-- El flujo de devolución está identificado en los artefactos, pero no se implementó como endpoint porque las evidencias se enfocan en codificación CRUD y registro de ventas.
-- El proveedor se asocia con `usuarios` a través de `proveedores`; para que pueda crear productos, se requiere que exista el registro complementario en esa tabla. La semilla de ejemplo no crea proveedores automáticamente.
+## Equivalencia tecnológica de las evidencias
+
+La guía de Java solicita JDBC, Servlets y JSP. Esta solución usa `mysql2`, rutas Express, formularios HTML y `fetch`. Son tecnologías diferentes que cubren objetivos funcionales equivalentes; no se afirma que implementen las tecnologías Java solicitadas literalmente.
+
+## Alcance no implementado
+
+- No se conecta una pasarela de pago real.
+- No se emite factura electrónica DIAN.
+- Las devoluciones se procesan por factura completa y no realizan reembolsos bancarios.
+- No se desarrolló integración externa de respaldo automático ni prueba de carga/alta disponibilidad.

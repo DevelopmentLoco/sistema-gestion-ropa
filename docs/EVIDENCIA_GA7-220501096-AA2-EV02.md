@@ -2,30 +2,37 @@
 
 ## Objetivo
 
-Implementar el módulo web de Renova mediante formularios HTML y solicitudes HTTP procesadas por un servidor.
+Implementar los módulos web de Renova mediante formularios HTML y solicitudes HTTP procesadas por un servidor Node.js.
 
-## Implementación
+## Formularios y páginas
 
-- Los formularios de registro e inicio de sesión están en `pages/login.html`.
-- El formulario de administración crea y actualiza usuarios.
-- El formulario de proveedor registra productos e inventario.
-- El punto de venta construye un ticket y envía la venta al servidor.
-- El catálogo permite consultar productos y realizar compras.
-- El frontend utiliza `fetch` desde `js/api.js` para enviar y recibir JSON.
+- `pages/login.html`: inicio de sesión y registro de clientes.
+- `pages/modulo-cliente.html`: historial de compras, consulta de facturas y solicitud de devolución.
+- `pages/modulo-admin.html`: gestión de usuarios, consulta de ventas, indicadores y solicitudes de devolución.
+- `pages/modulo-proveedor.html`: registro, actualización y entradas de inventario.
+- `pages/modulo-caja.html`: selección de cliente, selección de prendas y registro de ventas.
+- `index.html`: catálogo, filtros, carrito y formulario de confirmación.
 
 ## Métodos HTTP
 
-- GET: consulta de catálogo, producto, usuarios, ventas y estado del servicio.
-- POST: registro de clientes, autenticación, creación de usuarios, creación de productos y registro de ventas.
-- PUT: actualización de usuarios y productos.
-- DELETE: eliminación de usuarios y baja lógica de productos.
+- **GET:** consulta de catálogo, usuarios, clientes, ventas, facturas, compras propias y reportes.
+- **POST:** registro de clientes, login, creación de usuarios/productos, entradas de inventario, ventas y solicitudes de devolución.
+- **PUT:** actualización de usuarios/productos y resolución de devoluciones.
+- **DELETE:** desactivación de usuarios y retiro lógico de productos.
 
-## Correspondencia con la guía Java
+Los formularios y scripts del navegador utilizan `fetch` para comunicarse con Express. Las respuestas se presentan dinámicamente en las páginas.
 
-El componente formativo describe formularios HTML que envían datos por GET/POST a Servlets, y el uso de JSP para contenido dinámico. En esta solución no se usan Servlets ni JSP porque el backend se implementa con Node.js. Express recibe las solicitudes HTTP, valida los datos y devuelve respuestas JSON que JavaScript presenta en las páginas HTML. La autenticación se mantiene entre peticiones mediante un token JWT almacenado en el navegador.
+## Correspondencia con la guía de Java
+
+El componente formativo explica formularios HTML que envían datos mediante GET/POST a Servlets y utiliza JSP para generar contenido dinámico. Renova no utiliza Servlets ni JSP porque el backend fue solicitado en JavaScript con Node.js. Express recibe las solicitudes HTTP, valida la información y devuelve JSON; el JavaScript del navegador actualiza la interfaz.
+
+Esta decisión se documenta como equivalencia funcional y no como uso de tecnologías Java.
 
 ## Pruebas
 
-La colección `postman/Renova-API.postman_collection.json` contiene solicitudes para salud, login, catálogo, CRUD de usuarios, CRUD de productos y ventas. La guía `docs/GUIA_PRUEBAS.md` explica los resultados esperados.
+- Pruebas unitarias: `npm test`.
+- Pruebas de sintaxis: `node --check`.
+- Pruebas de API: colección `postman/Renova-API.postman_collection.json`.
+- Casos manuales: `docs/GUIA_PRUEBAS.md`.
 
-Las pruebas unitarias incluidas se ejecutan con `npm test`. Las pruebas de integración deben repetirse con MySQL activo y las credenciales configuradas en `.env`.
+Las pruebas de integración deben ejecutarse con MySQL activo y `.env` configurado.

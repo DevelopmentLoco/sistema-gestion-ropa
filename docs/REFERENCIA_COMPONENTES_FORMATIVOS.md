@@ -2,21 +2,32 @@
 
 ## 228118_CF21_DU — Construcción API
 
-El documento presenta Visual Studio Code como IDE y Node.js con npm para configurar el entorno. Su introducción describe una API REST con Node.js, Express y MongoDB y recomienda realizar pruebas de solicitudes/respuestas con Postman (páginas 3–13). La implementación Renova conserva Node.js, Express, API REST, buenas prácticas y Postman, pero utiliza MySQL por coherencia con el modelo relacional y el diagrama de despliegue propios del proyecto.
+El documento presenta Visual Studio Code como entorno de desarrollo y Node.js/npm para configurar el proyecto. Explica la construcción de una API REST con Node.js, Express y MongoDB, las buenas prácticas y las pruebas de solicitudes y respuestas con Postman (apartados 1 a 3, páginas 4–13).
+
+Renova utiliza Node.js, Express, API REST, Postman y buenas prácticas de codificación. Se seleccionó MySQL en lugar de MongoDB porque los artefactos del proyecto describen un modelo relacional con usuarios, proveedores, productos, facturas y detalles de venta.
 
 ## 228118_CF20_DU — Desarrollo de aplicaciones web con Java
 
-El componente explica JDBC para conectividad con bases relacionales (páginas 7–13), Servlets y JSP (páginas 14–31), formularios HTML que envían datos por GET/POST y son procesados por el servidor (páginas 23–24), sesiones HTTP (páginas 25–27) y MVC. La evidencia está redactada para Java. A desición mia del aprendiz, el desarrollo se realiza en JavaScript: `mysql2` establece la conexión MySQL, Express procesa peticiones HTTP y la autenticación usa JWT. Estas herramientas no son JDBC, Servlets ni JSP, pero cumplen las funciones técnicas equivalentes que requiere el módulo web.
+El componente formativo explica JDBC para conectar aplicaciones Java con bases relacionales (páginas 7–13), Servlets y JSP (páginas 14–31), formularios HTML y métodos HTTP (páginas 23–24), sesiones HTTP y MVC.
+
+Por decisión tecnológica del aprendiz, Renova se implementa con JavaScript:
+- `mysql2` proporciona conectividad con MySQL desde Node.js; no es JDBC.
+- Express procesa las solicitudes HTTP; sus rutas no son Servlets.
+- Las páginas HTML y el JavaScript del navegador presentan información dinámica; no son páginas JSP.
+- JWT mantiene la autenticación entre solicitudes.
 
 ## PHP.pdf — Servicios web con PHP
 
-El material explica REST como arquitectura cliente-servidor con recursos identificados por URL; describe GET para consultar, POST para crear, PUT para actualizar y DELETE para eliminar (página 23). También presenta JSON como formato ligero de intercambio de datos (páginas 24–27) y DDL/DML/DCL en el apartado de SQL (páginas 33–34). La API Renova aplica estos conceptos mediante rutas Express, JSON y sentencias SQL.
+El documento desarrolla métodos y funciones, clases y objetos, integración de aplicaciones, REST, JSON, creación de servicios y conexiones SQL. En el apartado REST (página 23) describe los métodos GET, POST, PUT y DELETE; en las páginas 24–27 presenta JSON como formato de intercambio de información.
 
-## Convenciones de codificación aplicadas
+Renova utiliza rutas Express y JSON para implementar consultas, creación, actualización y eliminación lógica de recursos.
+
+## Convenciones aplicadas
 
 - Variables y funciones en `camelCase`.
-- Clases/objetos de dominio y modelos con nombres descriptivos.
-- Archivos y rutas en `kebab-case` cuando corresponde.
-- Separación de responsabilidades por carpetas.
-- Validación de entradas, respuestas JSON consistentes y control centralizado de errores.
-- Consultas parametrizadas y variables de entorno para credenciales.
+- Clases y modelos con nombres descriptivos.
+- Archivos de rutas y módulos con nombres en `kebab-case` cuando corresponde.
+- Separación por capas y responsabilidades.
+- Consultas parametrizadas.
+- Validación de entradas y manejo centralizado de errores.
+- Credenciales y claves fuera del repositorio mediante `.env`.
