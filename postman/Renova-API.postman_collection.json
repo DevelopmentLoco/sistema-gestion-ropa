@@ -1,7 +1,8 @@
 {
   "info": {
-    "name": "Renova - API REST",
-    "description": "Pruebas de endpoints de Renova. Ejecutar Login administrador antes de las rutas protegidas.",
+    "_postman_id": "c7c1f6f0-7b29-4e4f-9f7d-renova2026",
+    "name": "Renova API REST",
+    "description": "Pruebas de autenticación, catálogo, usuarios, inventario, ventas, facturas y devoluciones.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -14,35 +15,71 @@
       "value": ""
     },
     {
-      "key": "userId",
+      "key": "productId",
       "value": "1"
     },
     {
-      "key": "productId",
+      "key": "userId",
+      "value": "2"
+    },
+    {
+      "key": "customerId",
+      "value": "2"
+    },
+    {
+      "key": "invoiceId",
       "value": "1"
+    },
+    {
+      "key": "returnId",
+      "value": "1"
+    },
+    {
+      "key": "adminEmail",
+      "value": "admin@renova.local"
+    },
+    {
+      "key": "adminPassword",
+      "value": "CONFIGURA_LA_CLAVE_DE_ADMIN_EN_ENV"
+    },
+    {
+      "key": "customerToken",
+      "value": ""
     }
   ],
   "item": [
     {
-      "name": "Salud API",
+      "name": "Health",
       "request": {
         "method": "GET",
-        "url": "{{baseUrl}}/api/health"
-      }
-    },
-    {
-      "name": "Login administrador",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "health"
+          ]
+        },
+        "description": ""
+      },
+      "response": [],
       "event": [
         {
           "listen": "test",
           "script": {
             "type": "text/javascript",
             "exec": [
-              "if (pm.response.code === 200) pm.collectionVariables.set('token', pm.response.json().data.token);"
+              "pm.test('API disponible', () => pm.response.to.have.status(200));"
             ]
           }
         }
-      ],
+      ]
+    },
+    {
+      "name": "Login administrador",
       "request": {
         "method": "POST",
         "header": [
@@ -51,32 +88,72 @@
             "value": "application/json"
           }
         ],
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        },
+        "description": "",
         "body": {
           "mode": "raw",
-          "raw": "{\"correo\": \"admin@renova.local\", \"password\": \"AdminRenova2026!\"}"
-        },
-        "url": "{{baseUrl}}/api/auth/login"
-      }
-    },
-    {
-      "name": "Consultar catálogo",
-      "request": {
-        "method": "GET",
-        "url": "{{baseUrl}}/api/productos"
-      }
-    },
-    {
-      "name": "Listar usuarios",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{token}}"
+          "raw": "{\n  \"correo\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
           }
-        ],
-        "url": "{{baseUrl}}/api/usuarios"
-      }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Login exitoso', () => pm.response.to.have.status(200));",
+              "const data = pm.response.json().data;",
+              "pm.collectionVariables.set('token', data.token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Catálogo",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/productos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "productos"
+          ]
+        },
+        "description": ""
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Catálogo consultado', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
     },
     {
       "name": "Crear usuario",
@@ -92,12 +169,123 @@
             "value": "Bearer {{token}}"
           }
         ],
+        "url": {
+          "raw": "{{baseUrl}}/api/usuarios",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "usuarios"
+          ]
+        },
+        "description": "",
         "body": {
           "mode": "raw",
-          "raw": "{\"nombre\": \"Empleado\", \"apellido\": \"Prueba\", \"correo\": \"empleado.prueba@example.com\", \"password\": \"Empleado12345\", \"rol\": \"empleado\"}"
+          "raw": "{\n  \"nombre\": \"Usuario\",\n  \"apellido\": \"Prueba\",\n  \"correo\": \"prueba.renova@example.com\",\n  \"password\": \"PruebaRenova2026!\",\n  \"rol\": \"cliente\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Usuario creado', () => pm.response.to.have.status(201));",
+              "const id = pm.response.json().data.id;",
+              "pm.collectionVariables.set('userId', id);",
+              "pm.collectionVariables.set('customerId', id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Login cliente de prueba",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
         },
-        "url": "{{baseUrl}}/api/usuarios"
-      }
+        "description": "Ejecutar después de Crear usuario. Guarda el token del cliente para probar historial y devoluciones.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"correo\": \"prueba.renova@example.com\",\n  \"password\": \"PruebaRenova2026!\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Login de cliente exitoso', () => pm.response.to.have.status(200));",
+              "pm.collectionVariables.set('customerToken', pm.response.json().data.token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Consultar usuarios",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/usuarios",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "usuarios"
+          ]
+        },
+        "description": ""
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Usuarios consultados', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
     },
     {
       "name": "Actualizar usuario",
@@ -113,25 +301,40 @@
             "value": "Bearer {{token}}"
           }
         ],
+        "url": {
+          "raw": "{{baseUrl}}/api/usuarios/{{userId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "usuarios",
+            "{{userId}}"
+          ]
+        },
+        "description": "",
         "body": {
           "mode": "raw",
-          "raw": "{\"estado\": \"Inactivo\"}"
-        },
-        "url": "{{baseUrl}}/api/usuarios/{{userId}}"
-      }
-    },
-    {
-      "name": "Eliminar usuario",
-      "request": {
-        "method": "DELETE",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{token}}"
+          "raw": "{\n  \"nombre\": \"Usuario actualizado\",\n  \"apellido\": \"Prueba\",\n  \"rol\": \"cliente\",\n  \"estado\": \"Activo\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
           }
-        ],
-        "url": "{{baseUrl}}/api/usuarios/{{userId}}"
-      }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Usuario actualizado', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
     },
     {
       "name": "Crear producto",
@@ -147,12 +350,90 @@
             "value": "Bearer {{token}}"
           }
         ],
+        "url": {
+          "raw": "{{baseUrl}}/api/productos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "productos"
+          ]
+        },
+        "description": "",
         "body": {
           "mode": "raw",
-          "raw": "{\"nombre\": \"Camiseta de prueba\", \"categoria\": \"Unisex\", \"tallas\": [\"S\", \"M\", \"L\"], \"color\": \"Negro\", \"material\": \"Algod\\u00f3n\", \"precio\": 45000, \"stock\": 10}"
+          "raw": "{\n  \"nombre\": \"Producto de prueba\",\n  \"categoria\": \"Unisex\",\n  \"tallas\": [\n    \"S\",\n    \"M\",\n    \"L\"\n  ],\n  \"color\": \"Negro\",\n  \"material\": \"Algodón\",\n  \"precio\": 120000,\n  \"stock\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Producto creado', () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set('productId', pm.response.json().data.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Registrar entrada de inventario",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/productos/{{productId}}/entradas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "productos",
+            "{{productId}}",
+            "entradas"
+          ]
         },
-        "url": "{{baseUrl}}/api/productos"
-      }
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cantidad\": 3,\n  \"observacion\": \"Prueba de entrada de mercancía\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Entrada registrada', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
     },
     {
       "name": "Actualizar producto",
@@ -168,15 +449,43 @@
             "value": "Bearer {{token}}"
           }
         ],
+        "url": {
+          "raw": "{{baseUrl}}/api/productos/{{productId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "productos",
+            "{{productId}}"
+          ]
+        },
+        "description": "",
         "body": {
           "mode": "raw",
-          "raw": "{\"precio\": 49000, \"stock\": 12}"
-        },
-        "url": "{{baseUrl}}/api/productos/{{productId}}"
-      }
+          "raw": "{\n  \"precio\": 125000,\n  \"color\": \"Azul\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Producto actualizado', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
     },
     {
-      "name": "Eliminar producto",
+      "name": "Retirar producto",
       "request": {
         "method": "DELETE",
         "header": [
@@ -185,11 +494,69 @@
             "value": "Bearer {{token}}"
           }
         ],
-        "url": "{{baseUrl}}/api/productos/{{productId}}"
-      }
+        "url": {
+          "raw": "{{baseUrl}}/api/productos/{{productId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "productos",
+            "{{productId}}"
+          ]
+        },
+        "description": ""
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Producto retirado', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
     },
     {
-      "name": "Registrar venta",
+      "name": "Buscar clientes para caja",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/clientes",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "clientes"
+          ]
+        },
+        "description": ""
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Clientes consultados', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Registrar venta de cliente",
       "request": {
         "method": "POST",
         "header": [
@@ -202,12 +569,40 @@
             "value": "Bearer {{token}}"
           }
         ],
+        "url": {
+          "raw": "{{baseUrl}}/api/ventas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "ventas"
+          ]
+        },
+        "description": "",
         "body": {
           "mode": "raw",
-          "raw": "{\"metodoPago\": \"efectivo\", \"canal\": \"caja\", \"items\": [{\"productId\": 1, \"quantity\": 1, \"talla\": \"M\"}]}"
-        },
-        "url": "{{baseUrl}}/api/ventas"
-      }
+          "raw": "{\n  \"clienteId\": \"{{customerId}}\",\n  \"metodoPago\": \"efectivo\",\n  \"canal\": \"caja\",\n  \"items\": [\n    {\n      \"productId\": 1,\n      \"quantity\": 1,\n      \"talla\": \"M\"\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Venta registrada', () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set('invoiceId', pm.response.json().data.id);"
+            ]
+          }
+        }
+      ]
     },
     {
       "name": "Consultar ventas",
@@ -219,8 +614,312 @@
             "value": "Bearer {{token}}"
           }
         ],
-        "url": "{{baseUrl}}/api/ventas"
-      }
+        "url": {
+          "raw": "{{baseUrl}}/api/ventas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "ventas"
+          ]
+        },
+        "description": ""
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Ventas consultadas', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Consultar factura",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/ventas/{{invoiceId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "ventas",
+            "{{invoiceId}}"
+          ]
+        },
+        "description": ""
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Factura consultada', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Consultar mis compras",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{customerToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/ventas/mis-compras",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "ventas",
+            "mis-compras"
+          ]
+        },
+        "description": ""
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Historial consultado', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Solicitar devolución",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{customerToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/ventas/{{invoiceId}}/devoluciones",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "ventas",
+            "{{invoiceId}}",
+            "devoluciones"
+          ]
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"motivo\": \"Prueba académica de solicitud de devolución\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Solicitud registrada', () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set('returnId', pm.response.json().data.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Consultar devoluciones",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/ventas/devoluciones",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "ventas",
+            "devoluciones"
+          ]
+        },
+        "description": ""
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Devoluciones consultadas', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Resolver devolución",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/ventas/devoluciones/{{returnId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "ventas",
+            "devoluciones",
+            "{{returnId}}"
+          ]
+        },
+        "description": "",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"estado\": \"Aprobada\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Devolución gestionada', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Indicadores administrativos",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/ventas/reportes/resumen",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "ventas",
+            "reportes",
+            "resumen"
+          ]
+        },
+        "description": ""
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Indicadores consultados', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Desactivar usuario",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/usuarios/{{userId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "usuarios",
+            "{{userId}}"
+          ]
+        },
+        "description": ""
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Usuario desactivado', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
     }
   ]
 }

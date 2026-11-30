@@ -1,5 +1,6 @@
 import dotenv from 'dotenv';
 dotenv.config();
+
 import fs from 'node:fs/promises';
 import mysql from 'mysql2/promise';
 
@@ -10,8 +11,13 @@ const connection = await mysql.createConnection({
   password: process.env.DB_PASSWORD || '',
   multipleStatements: true
 });
+
 try {
-  const schema = await fs.readFile(new URL('../database/schema.sql', import.meta.url), 'utf8');
+  const schema = await fs.readFile(
+    new URL('../database/schema.sql', import.meta.url),
+    'utf8'
+  );
+
   await connection.query(schema);
   console.log('Base de datos y tablas creadas correctamente.');
 } finally {

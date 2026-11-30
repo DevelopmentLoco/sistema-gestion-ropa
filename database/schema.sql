@@ -76,3 +76,32 @@ CREATE TABLE IF NOT EXISTS detalle_venta (
   INDEX idx_detalle_factura (id_factura),
   INDEX idx_detalle_producto (id_producto)
 ) ENGINE=InnoDB;
+
+
+CREATE TABLE IF NOT EXISTS movimientos_inventario (
+  id_movimiento INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  id_producto INT UNSIGNED NOT NULL,
+  id_usuario INT UNSIGNED NOT NULL,
+  tipo ENUM('ENTRADA', 'DEVOLUCION') NOT NULL,
+  cantidad INT UNSIGNED NOT NULL,
+  observacion VARCHAR(255) NULL,
+  fecha TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (id_producto) REFERENCES productos(id_producto),
+  FOREIGN KEY (id_usuario) REFERENCES usuarios(id_usuario),
+  CONSTRAINT chk_movimiento_cantidad CHECK (cantidad > 0),
+  INDEX idx_movimiento_producto_fecha (id_producto, fecha)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS solicitudes_devolucion (
+  id_devolucion INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  id_factura INT UNSIGNED NOT NULL,
+  id_usuario INT UNSIGNED NOT NULL,
+  motivo VARCHAR(500) NOT NULL,
+  estado ENUM('Pendiente', 'Aprobada', 'Rechazada') NOT NULL DEFAULT 'Pendiente',
+  fecha_solicitud TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  fecha_respuesta TIMESTAMP NULL,
+  FOREIGN KEY (id_factura) REFERENCES facturas_venta(id_factura),
+  FOREIGN KEY (id_usuario) REFERENCES usuarios(id_usuario),
+  UNIQUE KEY uq_devolucion_factura (id_factura),
+  INDEX idx_devolucion_estado_fecha (estado, fecha_solicitud)
+) ENGINE=InnoDB;
