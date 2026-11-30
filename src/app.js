@@ -64,8 +64,15 @@ app.get('/api/health', (req, res) => {
   });
 });
 
+// React entrega la página principal compilada; los módulos heredados siguen disponibles.
+const reactBuild = path.join(publicRoot, 'dist');
+app.use(express.static(reactBuild));
+
 app.get(['/', '/index.html'], (req, res) => {
-  res.sendFile(path.join(publicRoot, 'index.html'));
+  const reactEntry = path.join(reactBuild, 'index.html');
+  res.sendFile(reactEntry, error => {
+    if (error) res.sendFile(path.join(publicRoot, 'index.html'));
+  });
 });
 
 app.use('/css', express.static(path.join(publicRoot, 'css')));

@@ -6,3 +6,7 @@ npm-debug.log*
 .DS_Store
 coverage/
 *.log
+
+# Compilación y dependencias del frontend React
+dist/
+.vite/

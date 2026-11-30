@@ -2,11 +2,15 @@
   "name": "renova-tienda-ropa",
   "version": "1.0.0",
   "private": true,
-  "description": "Sistema de gestion para tienda de ropa Renova - API REST Node.js y MySQL",
+  "description": "Sistema de gestión para tienda de ropa Renova - React, API REST Node.js/Express y MySQL",
   "type": "module",
   "scripts": {
     "start": "node src/server.js",
-    "dev": "node --watch src/server.js",
+    "dev": "concurrently \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "node --watch src/server.js",
+    "dev:client": "vite --config vite.config.js",
+    "build": "vite build --config vite.config.js",
+    "preview": "vite preview --config vite.config.js",
     "db:init": "node scripts/init-db.js",
     "db:seed": "node scripts/seed.js",
     "test": "node --test"
@@ -22,7 +26,13 @@
     "express-rate-limit": "^7.5.0",
     "helmet": "^8.0.0",
     "jsonwebtoken": "^9.0.2",
-    "mysql2": "^3.12.0"
+    "mysql2": "^3.12.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
   },
-  "devDependencies": {}
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.7.0",
+    "concurrently": "^9.2.1",
+    "vite": "^6.4.1"
+  }
 }
