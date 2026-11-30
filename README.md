@@ -1,5 +1,8 @@
 # RENOVA — Sistema de gestión para tienda de ropa
 
+**Enlace de github**: `https://github.com/DevelopmentLoco/sistema-gestion-ropa`
+
+
 Proyecto académico de tienda de ropa **Renova**, desarrollado con JavaScript, Node.js, Express, MySQL, HTML y CSS. El sistema conserva la identidad visual del frontend y conecta sus módulos a una API REST con persistencia en base de datos.
 
 ## 1. Funcionalidades implementadas
@@ -237,7 +240,7 @@ Las pruebas de integración requieren que MySQL esté activo, el esquema inicial
 
 La guía de Java describe JDBC, Servlets y JSP. Por decisión tecnológica del aprendiz, Renova se implementa con JavaScript y Node.js: `mysql2` es el controlador de conexión SQL, Express procesa solicitudes HTTP y las páginas HTML se comunican con la API mediante `fetch`. No se afirma que Express sea un Servlet ni que HTML sea JSP.
 
-## 12. Alcance y limitaciones declaradas
+## 11. Alcance y limitaciones declaradas
 
 - Los métodos de pago se registran, pero no existe conexión con una pasarela bancaria real.
 - Las facturas son comprobantes internos del sistema; no son facturas electrónicas validadas por la DIAN.
