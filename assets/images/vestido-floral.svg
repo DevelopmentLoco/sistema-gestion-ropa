@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 720" role="img" aria-label="Vestido verde estampado">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e8dfd3"/><stop offset="1" stop-color="#b8c8b4"/></linearGradient>
+ <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff" stop-opacity=".22"/><stop offset="1" stop-color="#000000" stop-opacity=".12"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="640" height="720" rx="30" fill="url(#bg)"/>
+<circle cx="500" cy="110" r="105" fill="#fff" opacity=".18"/>
+<circle cx="120" cy="610" r="145" fill="#fff" opacity=".13"/>
+<ellipse cx="320" cy="615" rx="170" ry="24" fill="#1f1b18" opacity=".17" filter="url(#shadow)"/>
+<path d="M265 145 Q320 180 375 145 L410 220 L365 260 L470 570 Q320 625 170 570 L275 260 L230 220 Z" fill="#55765e" stroke="#36513f" stroke-width="8" stroke-linejoin="round"/><path d="M265 145 Q320 210 375 145" fill="none" stroke="#36513f" stroke-width="9"/><g fill="#f4d9b5"><circle cx="280" cy="310" r="13"/><circle cx="355" cy="370" r="15"/><circle cx="245" cy="450" r="12"/><circle cx="390" cy="500" r="12"/><circle cx="315" cy="535" r="10"/></g><g fill="#d9a58c"><circle cx="280" cy="310" r="5"/><circle cx="355" cy="370" r="5"/><circle cx="245" cy="450" r="5"/><circle cx="390" cy="500" r="5"/></g>
+<text x="320" y="675" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" letter-spacing="5" fill="#1f1b18" opacity=".52">RENOVA</text>
+</svg>

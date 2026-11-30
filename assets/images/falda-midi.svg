@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 720" role="img" aria-label="Falda midi rosa">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#efe0e6"/><stop offset="1" stop-color="#d5b8c4"/></linearGradient>
+ <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff" stop-opacity=".22"/><stop offset="1" stop-color="#000000" stop-opacity=".12"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="640" height="720" rx="30" fill="url(#bg)"/>
+<circle cx="500" cy="110" r="105" fill="#fff" opacity=".18"/>
+<circle cx="120" cy="610" r="145" fill="#fff" opacity=".13"/>
+<ellipse cx="320" cy="615" rx="170" ry="24" fill="#1f1b18" opacity=".17" filter="url(#shadow)"/>
+<path d="M250 165 L390 165 L455 575 Q320 620 185 575 Z" fill="#b66f89" stroke="#814b61" stroke-width="9" stroke-linejoin="round"/><path d="M250 165 L390 165 L382 225 L258 225 Z" fill="#9e5c76"/><path d="M225 380 Q320 410 415 380 M205 490 Q320 525 435 490" fill="none" stroke="#e7b6c8" stroke-width="7" opacity=".8"/>
+<text x="320" y="675" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" letter-spacing="5" fill="#1f1b18" opacity=".52">RENOVA</text>
+</svg>

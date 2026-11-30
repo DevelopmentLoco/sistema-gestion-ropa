@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 720" role="img" aria-label="Jeans slim azul">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9e2ec"/><stop offset="1" stop-color="#aab9c8"/></linearGradient>
+ <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff" stop-opacity=".22"/><stop offset="1" stop-color="#000000" stop-opacity=".12"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="640" height="720" rx="30" fill="url(#bg)"/>
+<circle cx="500" cy="110" r="105" fill="#fff" opacity=".18"/>
+<circle cx="120" cy="610" r="145" fill="#fff" opacity=".13"/>
+<ellipse cx="320" cy="615" rx="170" ry="24" fill="#1f1b18" opacity=".17" filter="url(#shadow)"/>
+<path d="M210 150 L430 150 L450 580 L345 590 L320 340 L295 590 L190 580 Z" fill="#416b9b" stroke="#294969" stroke-width="9" stroke-linejoin="round"/><path d="M210 150 L430 150 L420 205 L220 205 Z" fill="#527eaa"/><path d="M320 205 L320 340 M220 205 L240 565 M420 205 L400 565" stroke="#9db7d0" stroke-width="7" fill="none"/><path d="M260 175 Q320 205 380 175" stroke="#294969" stroke-width="7" fill="none"/>
+<text x="320" y="675" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" letter-spacing="5" fill="#1f1b18" opacity=".52">RENOVA</text>
+</svg>

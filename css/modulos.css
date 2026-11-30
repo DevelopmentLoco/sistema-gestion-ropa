@@ -1,0 +1,17 @@
+.panel{padding:30px 0}.panel h1{border-left:5px solid var(--ok);padding-left:14px;margin-bottom:4px}
+.panel .sub{color:var(--muted);margin:0 0 20px 19px}
+.split{display:grid;grid-template-columns:1.4fr 1fr;gap:22px;align-items:start}
+.box{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.form-grid .w{grid-column:1/-1}
+.total{font-size:1.4rem;font-weight:700;text-align:right;margin:14px 0}
+.user-chip{background:#e0f5ec;color:var(--ok);padding:8px 16px;border-radius:99px;font-weight:600;font-size:.85rem}
+.auth-body{background:linear-gradient(135deg,#f5f6ff,#e8f4ff);min-height:100vh}
+.auth-box{max-width:420px;margin:30px auto;background:#fff;border-radius:18px;padding:32px;box-shadow:0 10px 40px #4f46e51a}
+.auth-box h1{text-align:center}.role-pick{display:flex;justify-content:center;align-items:center;gap:14px;margin:16px 0;color:#4f6bed;font-weight:700;font-size:1.1rem;text-transform:capitalize}
+.role-pick button{width:34px;height:34px;border-radius:50%;border:0;background:#4f6bed;color:#fff;cursor:pointer}
+.auth-box .btn{background:linear-gradient(90deg,#4f6bed,#3b4fd0);margin-top:20px;border-radius:10px;padding:13px}
+.auth-box .link{text-align:center;font-size:.8rem;margin-top:16px;color:var(--muted)}.auth-box .link a{color:#4f6bed;font-weight:700;cursor:pointer}
+.pw{position:relative}.pw span{position:absolute;right:12px;top:10px;cursor:pointer}
+.err{color:var(--bad);font-size:.8rem;margin-top:10px;text-align:center}
+@media(max-width:800px){.split{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}}
+@media print{body *{visibility:hidden}#ticket,#ticket *{visibility:visible}#ticket{position:absolute;left:0;top:0}}

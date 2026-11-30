@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 720" role="img" aria-label="Camisa formal blanca">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e4e6e5"/><stop offset="1" stop-color="#c5cecb"/></linearGradient>
+ <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff" stop-opacity=".22"/><stop offset="1" stop-color="#000000" stop-opacity=".12"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="640" height="720" rx="30" fill="url(#bg)"/>
+<circle cx="500" cy="110" r="105" fill="#fff" opacity=".18"/>
+<circle cx="120" cy="610" r="145" fill="#fff" opacity=".13"/>
+<ellipse cx="320" cy="615" rx="170" ry="24" fill="#1f1b18" opacity=".17" filter="url(#shadow)"/>
+<path d="M235 155 L285 130 L320 175 L355 130 L405 155 L475 265 L415 310 L390 270 L395 565 L245 565 L250 270 L225 310 L165 265 Z" fill="#f4f1e9" stroke="#9ca7a5" stroke-width="9" stroke-linejoin="round"/><path d="M285 130 L320 205 L355 130 L342 225 L320 250 L298 225 Z" fill="#d7dedb" stroke="#9ca7a5" stroke-width="6"/><path d="M320 250 L320 555" stroke="#aab4b1" stroke-width="5"/><g fill="#8e9996"><circle cx="320" cy="295" r="4"/><circle cx="320" cy="350" r="4"/><circle cx="320" cy="405" r="4"/><circle cx="320" cy="460" r="4"/></g>
+<text x="320" y="675" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" letter-spacing="5" fill="#1f1b18" opacity=".52">RENOVA</text>
+</svg>

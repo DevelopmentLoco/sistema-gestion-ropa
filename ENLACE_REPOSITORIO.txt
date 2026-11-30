@@ -1,0 +1,5 @@
+Repositorio GitHub del proyecto Renova
+
+Pega aquí la URL del repositorio después de crearlo en GitHub y ejecutar git push.
+
+URL: [PEGAR_ENLACE_DEL_REPOSITORIO]

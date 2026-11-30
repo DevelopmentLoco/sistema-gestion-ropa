@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 720" role="img" aria-label="Sudadera gris con capucha">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dce0e2"/><stop offset="1" stop-color="#b7c1c8"/></linearGradient>
+ <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff" stop-opacity=".22"/><stop offset="1" stop-color="#000000" stop-opacity=".12"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="640" height="720" rx="30" fill="url(#bg)"/>
+<circle cx="500" cy="110" r="105" fill="#fff" opacity=".18"/>
+<circle cx="120" cy="610" r="145" fill="#fff" opacity=".13"/>
+<ellipse cx="320" cy="615" rx="170" ry="24" fill="#1f1b18" opacity=".17" filter="url(#shadow)"/>
+<path d="M245 190 Q245 105 320 105 Q395 105 395 190 L440 220 L495 310 L430 345 L400 290 L405 565 L235 565 L240 290 L210 345 L145 310 L200 220 Z" fill="#737d87" stroke="#4d5660" stroke-width="9" stroke-linejoin="round"/><path d="M265 180 Q265 130 320 130 Q375 130 375 180 L355 235 L285 235 Z" fill="#626d77" stroke="#4d5660" stroke-width="7"/><path d="M285 235 Q320 275 355 235 L365 340 Q320 370 275 340 Z" fill="#626d77" stroke="#4d5660" stroke-width="6"/>
+<text x="320" y="675" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" letter-spacing="5" fill="#1f1b18" opacity=".52">RENOVA</text>
+</svg>

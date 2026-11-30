@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Renova - Panel de Proveedor</title>
+<link rel="stylesheet" href="../css/main.css"><link rel="stylesheet" href="../css/componentes.css"><link rel="stylesheet" href="../css/modulos.css"></head>
+<body><header id="navbar"></header>
+<main class="container panel"><h1>Panel de Proveedor</h1><p class="sub">Registra prendas y actualiza tu inventario</p>
+<div class="split"><section class="box"><h3>Nueva prenda</h3><form id="fPrenda" class="form-grid">
+<div class="w"><label>Nombre</label><input id="pNom" required></div><div><label>Categoría</label><select id="pCat"><option>Hombre</option><option>Mujer</option><option>Unisex</option></select></div><div><label>Material</label><input id="pMat" required></div>
+<div><label>Color</label><input id="pCol" required></div><div><label>Tallas (S,M,L,XL)</label><input id="pTal" value="S,M,L,XL" required></div>
+<div><label>Precio</label><input id="pPre" type="number" min="1" step="0.01" required></div><div><label>Stock</label><input id="pSto" type="number" min="0" required></div>
+<div class="w"><label>Imagen (opcional)</label><input id="pImg" type="file" accept="image/*"></div><div class="w"><button class="btn ok full" style="margin-top:14px">Registrar prenda</button></div></form></section>
+<section class="box"><h3>Mi inventario</h3><div class="tabla-wrap" id="inv"></div></section></div>
+</main>
+<script src="../js/componentes.js"></script><script src="../js/api.js"></script><script src="../js/auth.js"></script><script src="../js/app.js"></script><script src="../js/modulos/proveedor.js"></script>
+</body></html>
