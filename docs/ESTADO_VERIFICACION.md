@@ -21,3 +21,12 @@ La conexión real a MySQL no se probó en este entorno porque no se configuraron
 5. Completar los casos de integración de `docs/GUIA_PRUEBAS.md` con Postman y navegador.
 
 Las pruebas unitarias, de sintaxis y el smoke test HTTP no certifican por sí solos la integración con MySQL, el rendimiento, la concurrencia, la disponibilidad ni los pagos externos.
+
+
+## Verificación de la integración React
+
+- Se revisó la sintaxis JSX de los cinco archivos del frontend con el compilador TypeScript disponible en el entorno.
+- Las pruebas unitarias existentes continúan aprobadas: 6 de 6.
+- Los archivos JavaScript del backend, scripts, pruebas y módulos heredados pasaron `node --check`.
+- Se verificó que `/api/health` responde HTTP 200 y que la página heredada de inicio de sesión continúa disponible (HTTP 200).
+- La compilación Vite (`npm run build`) debe ejecutarse después de instalar las nuevas dependencias con `npm install`. El entorno de preparación no pudo descargar paquetes del registro npm, por lo que no se afirma que la compilación React haya sido ejecutada aquí.

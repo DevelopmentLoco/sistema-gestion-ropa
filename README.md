@@ -3,7 +3,7 @@
 **Enlace de github**: `https://github.com/DevelopmentLoco/sistema-gestion-ropa`
 
 
-Proyecto académico de tienda de ropa **Renova**, desarrollado con JavaScript, Node.js, Express, MySQL, HTML y CSS. El sistema conserva la identidad visual del frontend y conecta sus módulos a una API REST con persistencia en base de datos.
+Proyecto académico de tienda de ropa **Renova**, desarrollado con React (Vite), JavaScript, Node.js, Express y MySQL. React gestiona la interfaz pública de la tienda mediante componentes y hooks; los módulos administrativos heredados conservan su funcionamiento y consumen la misma API REST.
 
 ## 1. Funcionalidades implementadas
 
@@ -50,8 +50,9 @@ Proyecto académico de tienda de ropa **Renova**, desarrollado con JavaScript, N
 - Git.
 - Navegador web moderno.
 - Postman para probar la API.
+- React 18 y Vite (se instalan mediante npm).
 
-Dependencias principales: Express, mysql2, bcryptjs, jsonwebtoken, dotenv, Helmet, CORS y express-rate-limit.
+Dependencias principales: React, React DOM, Vite, Express, mysql2, bcryptjs, jsonwebtoken, dotenv, Helmet, CORS y express-rate-limit.
 
 ## 3. Instalación y ejecución
 
@@ -77,17 +78,30 @@ GRANT ALL PRIVILEGES ON renova_db.* TO 'renova_user'@'localhost';
 FLUSH PRIVILEGES;
 ```
 
-Después ejecuta:
+Después inicializa la base de datos y crea los datos iniciales:
 
 ```bash
 npm run db:init
 npm run db:seed
+```
+
+Para desarrollar, abre los servidores en paralelo con:
+
+```bash
 npm run dev
 ```
 
-Abre `http://localhost:3000`.
+- Frontend React/Vite: `http://localhost:5173`.
+- API Express: `http://localhost:3000`.
 
-El frontend y la API se sirven desde el mismo servidor Express. No abras `index.html` directamente con `file://`.
+Para generar la versión de entrega:
+
+```bash
+npm run build
+npm start
+```
+
+Abre `http://localhost:3000`. Express sirve la compilación de React desde `dist/` y conserva las páginas heredadas de los módulos por rol. No abras el HTML directamente con `file://`.
 
 ### Cuenta inicial de administrador
 
@@ -97,9 +111,11 @@ La cuenta se crea con las variables `ADMIN_EMAIL` y `ADMIN_PASSWORD` de `.env`. 
 
 Se conserva la arquitectura de tres capas de los artefactos del proyecto:
 
-1. **Presentación:** páginas HTML, hojas CSS y JavaScript del navegador.
+1. **Presentación:** aplicación React con JSX, componentes funcionales y hooks; los módulos por rol existentes conservan sus páginas HTML/CSS/JavaScript.
 2. **Lógica de negocio:** API REST con Node.js y Express, rutas, validaciones, autenticación y reglas de inventario/ventas.
 3. **Acceso a datos:** modelos y consultas SQL parametrizadas con `mysql2` sobre MySQL.
+
+Vite proporciona el servidor de desarrollo y genera la compilación optimizada en `dist/`.
 
 El navegador no se conecta directamente a MySQL. Todas las operaciones persistentes pasan por la API.
 
@@ -109,6 +125,15 @@ El navegador no se conecta directamente a MySQL. Todas las operaciones persisten
 RENOVA-NodeJS-COMPLETO/
 ├── assets/
 │   └── images/                 # Logo e ilustraciones locales de prendas
+├── client/                     # Aplicación React (Vite)
+│   ├── index.html
+│   └── src/
+│       ├── components/           # Navbar y tarjeta de producto
+│       ├── services/             # Cliente HTTP de la API
+│       ├── App.jsx
+│       └── main.jsx
+├── dist/                        # Compilación generada por npm run build
+├── vite.config.js
 ├── css/                        # Estilos globales, componentes y módulos
 ├── database/
 │   └── schema.sql              # Tablas, relaciones, índices y restricciones
@@ -248,3 +273,10 @@ La guía de Java describe JDBC, Servlets y JSP. Por decisión tecnológica del a
 - La aprobación restablece inventario, pero no ejecuta reembolsos monetarios.
 - Las tallas se guardan como lista de texto por producto; el stock no se separa por talla.
 - El sistema no incluye todavía un servicio externo de copias de seguridad automáticas ni una prueba de carga que certifique 10 usuarios concurrentes o 99,5 % de disponibilidad.
+
+
+## 12. Integración de React
+
+La página pública de Renova se implementó con React 18 y Vite. Los componentes principales son `Navbar` y `ProductCard`; `App.jsx` administra el catálogo, búsqueda, filtros, carrito y confirmación de compra mediante `useState`, `useEffect`, `useMemo` y `useRef`. El servicio `client/src/services/api.js` centraliza el consumo de la API REST.
+
+Los módulos de cliente, administrador, proveedor, caja y login se mantienen para evitar alterar las funcionalidades previas del proyecto. Todos continúan conectados a la misma API Express y base de datos MySQL.

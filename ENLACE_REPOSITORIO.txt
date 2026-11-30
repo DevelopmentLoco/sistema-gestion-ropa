@@ -1,5 +1,9 @@
 Repositorio GitHub del proyecto RENOVA
 
-URL: [PENDIENTE_DE_PEGAR_LA_URL_DESPUES_DE_CREAR_EL_REPOSITORIO_REMOTO]
+URL: https://github.com/DevelopmentLoco/sistema-gestion-ropa
 
-El repositorio local ya cuenta con commits. Para publicarlo, sigue los pasos de docs/GUIA_GIT_GITHUB.md.
+El repositorio remoto configurado en Git es:
+git@github.com:DevelopmentLoco/sistema-gestion-ropa.git
+
+Los commits locales nuevos deben publicarse con:
+git push origin main
