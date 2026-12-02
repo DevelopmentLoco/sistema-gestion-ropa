@@ -46,8 +46,14 @@ async function renderUsers() {
       ],
       users,
       user => `
-        <button class="btn sm light" type="button" data-edit="${user.id}">Editar</button>
-        <button class="btn sm bad" type="button" data-delete="${user.id}" ${user.estado === 'Inactivo' ? 'disabled' : ''}>Desactivar</button>
+        <div class="user-actions">
+          <button class="icon-action edit" type="button" data-edit="${user.id}" aria-label="Editar usuario ${esc(user.nombre)}" title="Editar usuario">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z" /></svg>
+          </button>
+          <button class="icon-action delete" type="button" data-delete="${user.id}" aria-label="Eliminar usuario ${esc(user.nombre)}" title="Eliminar usuario">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18" /><path d="M8 6V4h8v2" /><path d="m19 6-1 14H6L5 6" /><path d="M10 11v5M14 11v5" /></svg>
+          </button>
+        </div>
       `
     );
   } catch (error) {
@@ -105,6 +111,15 @@ $('#eRol').innerHTML = Auth.ROLES
   .map(role => `<option value="${role}">${role}</option>`)
   .join('');
 
+function updateNationalIdRequirement() {
+  const required = $('#nRol').value !== 'cliente';
+  $('#nCedulaWrap').hidden = !required;
+  $('#nCedula').required = required;
+}
+
+$('#nRol').addEventListener('change', updateNationalIdRequirement);
+updateNationalIdRequirement();
+
 $('#tabla').addEventListener('click', async event => {
   const editButton = event.target.closest('[data-edit]');
   const deleteButton = event.target.closest('[data-delete]');
@@ -121,6 +136,7 @@ $('#tabla').addEventListener('click', async event => {
       editingId = id;
       $('#eNom').value = user.nombre;
       $('#eApe').value = user.apellido;
+      $('#eCorreo').value = user.correo;
       $('#eRol').value = user.rol;
       $('#eEst').value = user.estado;
       $('#dlg').showModal();
@@ -133,14 +149,14 @@ $('#tabla').addEventListener('click', async event => {
     const id = Number(deleteButton.dataset.delete);
 
     if (id === currentUser.id) {
-      return toast('No puedes desactivar tu propia cuenta.');
+      return toast('No puedes eliminar tu propia cuenta.');
     }
 
-    if (!window.confirm('¿Deseas desactivar este usuario?')) return;
+    if (!window.confirm('¿Estás seguro de que deseas eliminar permanentemente este usuario? También se eliminarán sus registros asociados y esta acción no se puede deshacer.')) return;
 
     try {
       await API.delete(`/usuarios/${id}`);
-      toast('Usuario desactivado. Se conserva su historial.');
+      toast('Usuario eliminado permanentemente.');
       await renderUsers();
     } catch (error) {
       toast(error.message);
@@ -157,6 +173,7 @@ $('#fEdit').addEventListener('submit', async event => {
     await API.put(`/usuarios/${editingId}`, {
       nombre: $('#eNom').value.trim(),
       apellido: $('#eApe').value.trim(),
+      correo: $('#eCorreo').value.trim(),
       rol: $('#eRol').value,
       estado: $('#eEst').value
     });
@@ -178,6 +195,7 @@ $('#fNuevoUsuario').addEventListener('submit', async event => {
       apellido: $('#nApe').value.trim(),
       correo: $('#nCorreo').value.trim(),
       password: $('#nClave').value,
+      cedula: $('#nCedula').value.trim() || null,
       rol: $('#nRol').value
     });
 

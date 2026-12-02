@@ -29,12 +29,16 @@ router.post('/', asyncHandler(async (req, res) => {
   const password = requiredString(req.body.password, 'contraseña', 100);
   const rol = req.body.rol || 'cliente';
 
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) {
-    throw httpError(400, 'El correo electrónico no es válido.');
-  }
-
   if (!['cliente', 'empleado', 'administrador', 'proveedor'].includes(rol)) {
     throw httpError(400, 'El rol no es válido.');
+  }
+
+  const cedula = rol === 'cliente'
+    ? (req.body.cedula || null)
+    : requiredString(req.body.cedula, 'cédula', 30);
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) {
+    throw httpError(400, 'El correo electrónico no es válido.');
   }
 
   if (password.length < 8) {
@@ -45,13 +49,17 @@ router.post('/', asyncHandler(async (req, res) => {
     throw httpError(409, 'El correo ya está registrado.');
   }
 
+  if (cedula && await UserModel.findByNationalId(cedula)) {
+    throw httpError(409, 'La cédula ya está registrada.');
+  }
+
   const data = await UserModel.create({
     nombre,
     apellido,
     correo,
     rol,
     passwordHash: await bcrypt.hash(password, 12),
-    cedula: req.body.cedula,
+    cedula,
     direccion: req.body.direccion
   });
 
@@ -86,6 +94,20 @@ router.put('/:id', asyncHandler(async (req, res) => {
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.correo)) {
       throw httpError(400, 'El correo electrónico no es válido.');
+    }
+
+    const existingEmail = await UserModel.findByEmail(data.correo);
+
+    if (existingEmail && existingEmail.id !== id) {
+      throw httpError(409, 'El correo ya está registrado por otro usuario.');
+    }
+  }
+
+  if (data.cedula !== undefined && data.cedula) {
+    const existingNationalId = await UserModel.findByNationalId(data.cedula);
+
+    if (existingNationalId && existingNationalId.id !== id) {
+      throw httpError(409, 'La cédula ya está registrada por otro usuario.');
     }
   }
 
@@ -128,18 +150,18 @@ router.delete('/:id', asyncHandler(async (req, res) => {
   const id = parseId(req.params.id);
 
   if (id === req.user.id) {
-    throw httpError(400, 'No puedes desactivar tu propia cuenta.');
+    throw httpError(400, 'No puedes eliminar tu propia cuenta.');
   }
 
-  const deactivated = await UserModel.remove(id);
+  const deleted = await UserModel.remove(id);
 
-  if (!deactivated) {
-    throw httpError(404, 'Usuario no encontrado o ya desactivado.');
+  if (!deleted) {
+    throw httpError(404, 'Usuario no encontrado.');
   }
 
   res.json({
     success: true,
-    message: 'Usuario desactivado; su historial se conserva.'
+    message: 'Usuario eliminado permanentemente junto con sus registros asociados.'
   });
 }));
 
