@@ -17,6 +17,11 @@
       <img src="../assets/images/logo-renova-prototipo.png" alt="Renova tienda de ropa">
     </a>
 
+    <div class="role-select" aria-label="Tipo de cuenta">
+      <span class="role-label" id="roleLabel">Cliente</span>
+      <button type="button" class="role-arrow" id="roleArrow" aria-label="Cambiar tipo de usuario">›</button>
+    </div>
+
     <h1 id="titulo">Bienvenido</h1>
 
     <form id="form" method="post" action="/api/auth/login" novalidate>
@@ -29,6 +34,14 @@
 
         <label for="direccion">Dirección</label>
         <input id="direccion" autocomplete="street-address" maxlength="180">
+
+        <div id="camposInternos" hidden>
+          <label for="cedula">Cédula</label>
+          <input id="cedula" maxlength="30" autocomplete="off">
+
+          <label for="codigoRegistro">Código suministrado por la empresa</label>
+          <input id="codigoRegistro" maxlength="80" autocomplete="off">
+        </div>
       </div>
 
       <label for="correo">Correo electrónico</label>

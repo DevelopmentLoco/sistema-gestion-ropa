@@ -14,6 +14,32 @@ export const UserModel = {
     return rows[0] || null;
   },
 
+  async findByNationalId(cedula) {
+    const [rows] = await pool.execute(
+      'SELECT id_usuario AS id FROM usuarios WHERE cedula = ? LIMIT 1',
+      [cedula]
+    );
+
+    return rows[0] || null;
+  },
+
+  async getOrCreateWalkInCustomer() {
+    const email = 'cliente.mostrador@renova.local';
+    await pool.execute(
+      `INSERT IGNORE INTO usuarios
+        (nombre, apellido, correo, password_hash, rol, estado)
+       VALUES ('Cliente', 'de mostrador', ?, '!NO_LOGIN!', 'cliente', 'Inactivo')`,
+      [email]
+    );
+
+    const [customers] = await pool.execute(
+      'SELECT id_usuario AS id FROM usuarios WHERE correo = ? LIMIT 1',
+      [email]
+    );
+
+    return customers[0].id;
+  },
+
   async findById(id) {
     const [rows] = await pool.execute(
       `SELECT id_usuario AS id, nombre, apellido, cedula, direccion,
@@ -31,7 +57,7 @@ export const UserModel = {
       SELECT id_usuario AS id, nombre, apellido, cedula, direccion,
              correo, rol, estado, fecha_creacion
       FROM usuarios
-      WHERE 1 = 1
+      WHERE correo <> 'cliente.mostrador@renova.local'
     `;
 
     const values = [];
@@ -205,14 +231,53 @@ export const UserModel = {
   },
 
   async remove(id) {
-    const [result] = await pool.execute(
-      `UPDATE usuarios
-       SET estado = 'Inactivo'
-       WHERE id_usuario = ?
-         AND estado <> 'Inactivo'`,
-      [id]
-    );
+    const connection = await pool.getConnection();
 
-    return result.affectedRows > 0;
+    try {
+      await connection.beginTransaction();
+
+      const [users] = await connection.execute(
+        'SELECT id_usuario FROM usuarios WHERE id_usuario = ? FOR UPDATE',
+        [id]
+      );
+
+      if (!users.length) {
+        await connection.rollback();
+        return false;
+      }
+
+      // Elimina primero los registros dependientes para respetar las FK.
+      await connection.execute(
+        `DELETE FROM solicitudes_devolucion
+         WHERE id_usuario = ?
+            OR id_factura IN (
+              SELECT id_factura FROM facturas_venta WHERE id_usuario = ?
+            )`,
+        [id, id]
+      );
+
+      await connection.execute(
+        'DELETE FROM facturas_venta WHERE id_usuario = ?',
+        [id]
+      );
+
+      await connection.execute(
+        'DELETE FROM movimientos_inventario WHERE id_usuario = ?',
+        [id]
+      );
+
+      await connection.execute(
+        'DELETE FROM usuarios WHERE id_usuario = ?',
+        [id]
+      );
+
+      await connection.commit();
+      return true;
+    } catch (error) {
+      await connection.rollback();
+      throw error;
+    } finally {
+      connection.release();
+    }
   }
 };

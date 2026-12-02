@@ -4,6 +4,7 @@ import jwt from 'jsonwebtoken';
 import { UserModel } from '../models/user.model.js';
 import { asyncHandler, httpError, requiredString } from '../utils.js';
 import { authenticate } from '../middleware/auth.js';
+import { REGISTRATION_CODES } from '../config/registration-codes.js';
 
 const router = Router();
 
@@ -12,6 +13,27 @@ router.post('/register', asyncHandler(async (req, res) => {
   const apellido = requiredString(req.body.apellido, 'apellido', 80);
   const correo = requiredString(req.body.correo, 'correo', 150).toLowerCase();
   const password = requiredString(req.body.password, 'contraseña', 100);
+  const rol = req.body.rol || 'cliente';
+  const direccion = requiredString(req.body.direccion, 'dirección', 180);
+
+  if (!['cliente', 'empleado', 'proveedor', 'administrador'].includes(rol)) {
+    throw httpError(400, 'El tipo de cuenta no es válido.');
+  }
+
+  let cedula = null;
+
+  if (rol !== 'cliente') {
+    cedula = requiredString(req.body.cedula, 'cédula', 30);
+    const registrationCode = requiredString(req.body.codigoRegistro, 'código de registro', 80);
+
+    if (registrationCode !== REGISTRATION_CODES[rol]) {
+      throw httpError(403, 'El código de autorización no es válido para este tipo de cuenta.');
+    }
+
+    if (await UserModel.findByNationalId(cedula)) {
+      throw httpError(409, 'Ya existe una cuenta registrada con esa cédula.');
+    }
+  }
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) {
     throw httpError(400, 'El correo electrónico no es válido.');
@@ -31,8 +53,9 @@ router.post('/register', asyncHandler(async (req, res) => {
     apellido,
     correo,
     passwordHash,
-    rol: 'cliente',
-    direccion: req.body.direccion || null
+    rol,
+    cedula,
+    direccion
   });
 
   res.status(201).json({

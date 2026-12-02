@@ -203,6 +203,42 @@
   margin-bottom: 22px;
 }
 
+.role-select {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  user-select: none;
+}
+
+.role-label {
+  min-width: 130px;
+  color: var(--brand);
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.role-arrow {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.role-arrow:hover {
+  opacity: 0.88;
+}
+
+
 @media (max-width: 900px) {
   .stats-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -247,14 +283,11 @@
     visibility: hidden;
   }
 
-  #ticket,
-  #ticket *,
   .invoice-detail,
   .invoice-detail * {
     visibility: visible;
   }
 
-  #ticket,
   .invoice-detail {
     position: absolute;
     inset: 0;
@@ -264,5 +297,39 @@
 
   .no-print {
     display: none !important;
+  }
+}
+
+
+.employee-stats {
+  margin-top: 20px;
+}
+
+.invoice-detail {
+  margin-top: 22px;
+}
+
+.invoice-detail[hidden] {
+  display: none;
+}
+
+.invoice-detail table {
+  margin-top: 18px;
+}
+
+.invoice-detail .invoice-heading strong {
+  color: var(--brand);
+  font-size: 1.25rem;
+}
+
+@media print {
+  body {
+    background: #ffffff;
+  }
+
+  .invoice-detail {
+    width: 100%;
+    border: 0;
+    box-shadow: none;
   }
 }
