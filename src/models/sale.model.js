@@ -302,6 +302,31 @@ export const SaleModel = {
     }
   },
 
+  async employeeSummary(employeeId) {
+    const [[today]] = await pool.execute(
+      `SELECT COUNT(*) AS ventasHoy,
+              COALESCE(SUM(total), 0) AS totalHoy
+       FROM facturas_venta
+       WHERE id_vendedor = ?
+         AND estado = 'Pagada'
+         AND DATE(fecha) = CURRENT_DATE()`,
+      [employeeId]
+    );
+
+    const [[month]] = await pool.execute(
+      `SELECT COUNT(*) AS ventasMes,
+              COALESCE(SUM(total), 0) AS totalMes
+       FROM facturas_venta
+       WHERE id_vendedor = ?
+         AND estado = 'Pagada'
+         AND YEAR(fecha) = YEAR(CURRENT_DATE())
+         AND MONTH(fecha) = MONTH(CURRENT_DATE())`,
+      [employeeId]
+    );
+
+    return { ...today, ...month };
+  },
+
   async summary() {
     const [[sales]] = await pool.execute(
       `SELECT COUNT(*) AS totalVentas,

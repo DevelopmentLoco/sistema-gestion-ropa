@@ -12,6 +12,11 @@ router.get('/mis-compras', authorize('cliente'), asyncHandler(async (req, res) =
   res.json({ success: true, data });
 }));
 
+router.get('/reportes/empleado', authorize('empleado', 'administrador'), asyncHandler(async (req, res) => {
+  const data = await SaleModel.employeeSummary(req.user.id);
+  res.json({ success: true, data });
+}));
+
 router.get('/reportes/resumen', authorize('administrador'), asyncHandler(async (req, res) => {
   const data = await SaleModel.summary();
   res.json({ success: true, data });
@@ -77,11 +82,17 @@ router.post('/', authorize('cliente', 'empleado', 'administrador'), asyncHandler
   let customerId = req.user.id;
 
   if (isStaff) {
-    customerId = parseId(req.body.clienteId);
-    const customer = await UserModel.findById(customerId);
+    if (req.body.clienteId) {
+      customerId = parseId(req.body.clienteId);
+      const customer = await UserModel.findById(customerId);
 
-    if (!customer || customer.rol !== 'cliente' || customer.estado !== 'Activo') {
-      throw httpError(400, 'Selecciona un cliente activo para registrar la venta.');
+      if (!customer || customer.rol !== 'cliente' || customer.estado !== 'Activo') {
+        throw httpError(400, 'Selecciona un cliente activo para registrar la venta.');
+      }
+    } else if (channel === 'caja') {
+      customerId = await UserModel.getOrCreateWalkInCustomer();
+    } else {
+      throw httpError(400, 'Selecciona un cliente para registrar la venta.');
     }
   }
 

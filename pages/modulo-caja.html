@@ -16,8 +16,15 @@
     <div class="page-intro">
       <span class="eyebrow">VENTA PRESENCIAL</span>
       <h1>Punto de venta</h1>
-      <p class="sub">Busca prendas, selecciona el cliente y registra la venta.</p>
+      <p class="sub">Busca prendas, registra ventas presenciales y consulta tus resultados.</p>
     </div>
+
+    <section class="stats-grid employee-stats" id="employeeSales" aria-label="Resumen de ventas del empleado">
+      <article class="stat-card"><span>Ventas de hoy</span><strong>—</strong></article>
+      <article class="stat-card"><span>Total vendido hoy</span><strong>—</strong></article>
+      <article class="stat-card"><span>Ventas del mes</span><strong>—</strong></article>
+      <article class="stat-card"><span>Total vendido este mes</span><strong>—</strong></article>
+    </section>
 
     <div class="split">
       <section class="box">
@@ -31,9 +38,12 @@
         <h2>Ticket de venta</h2>
 
         <label for="clienteVenta">Cliente</label>
-        <select id="clienteVenta" required>
-          <option value="">Selecciona un cliente</option>
+        <select id="clienteVenta">
+          <option value="">Cliente de mostrador (sin cuenta)</option>
         </select>
+
+        <label for="correoFactura">Correo para enviar la factura (opcional)</label>
+        <input id="correoFactura" type="email" placeholder="cliente@ejemplo.com">
 
         <div id="lineas"></div>
         <div class="total" id="total">$0</div>
@@ -46,9 +56,14 @@
         </select>
 
         <button class="btn ok full no-print" id="cobrar" type="button">Cobrar</button>
-        <button class="btn light full no-print" id="imprimir" type="button">Imprimir ticket</button>
+        <div id="invoiceActions" hidden>
+          <button class="btn light full no-print" id="imprimir" type="button">Imprimir factura</button>
+          <button class="btn brand full no-print" id="enviarFactura" type="button">Preparar envío por correo</button>
+        </div>
       </section>
     </div>
+
+    <section class="box invoice-detail" id="factura" hidden aria-live="polite"></section>
   </main>
 
   <footer class="footer">
